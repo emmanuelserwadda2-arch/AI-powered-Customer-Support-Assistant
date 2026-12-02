@@ -1,72 +1,73 @@
 # AI-Powered Customer Support Assistant
 
-## Project Overview
+An AI-powered customer support system built with Python. The application receives customer enquiries, identifies their intent, retrieves relevant information from a structured knowledge base, and generates appropriate responses.
 
-An AI-powered customer support system designed to receive customer enquiries, understand customer intent, retrieve relevant information from a knowledge base, generate responses, and escalate complex enquiries to human agents.
+## Project Objectives
 
-The project is being developed incrementally, starting with a rule-based Python chatbot and progressing towards an AI-powered customer support automation system.
+- Automate responses to common customer enquiries.
+- Identify customer intent using keyword-based classification.
+- Retrieve accurate information from a structured knowledge base.
+- Build a modular and maintainable Python application.
+- Establish automated testing for reliability.
 
 ## Current Features
 
-- Accepts customer enquiries through the terminal.
-- Uses keyword matching to identify customer questions.
-- Retrieves answers from a predefined Python dictionary.
-- Provides fallback responses for unrecognised enquiries.
-- Supports continuous conversations until the user exits.
+- Interactive command-line chatbot.
+- Text normalization (lowercase conversion and punctuation removal).
+- Keyword-based intent detection.
+- Structured customer support knowledge base.
+- Automated unit testing using Python's `unittest` framework.
 
-## Technologies Used
+## Project Structure
 
-- Python
-- Visual Studio Code
+```text
+Customer Support Agent/
+│
+├── main.py
+├── chatbot.py
+├── knowledge_base.py
+├── test_chatbot.py
+├── README.md
+└── .gitignore
+```
+
+## Technology Stack
+
+- Python 3
 - Git and GitHub
-
-## Python Concepts Practised
-
-- Variables and data types
-- Dictionaries
-- Functions
-- Loops
-- Conditional statements
-- String manipulation
-- User input and output
-
-## Current Project Limitations
-
-The initial implementation uses rule-based keyword matching. It does not yet use a large language model or maintain contextual understanding across conversations.
-
-## Planned Improvements
-
-1. Integrate a large language model through an API.
-2. Implement natural language understanding and intent classification.
-3. Develop a searchable customer knowledge base.
-4. Introduce automated workflows using n8n.
-5. Implement conversation history and memory.
-6. Add human-agent escalation.
-7. Develop a web-based chat interface.
-
-## Development Roadmap
-
-| Milestone | Description | Status |
-|---|---|---|
-| Day 1 | Initial rule-based Python chatbot | Completed |
-| Day 2 | Improve chatbot structure and intent recognition | Planned |
-| Day 3 | Integrate an AI model through an API | Planned |
-| Day 4 | Connect a knowledge base | Planned |
-| Day 5 | Introduce automation and escalation | Planned |
+- Python unittest
 
 ## How to Run
 
-1. Install Python.
-2. Clone or download this repository.
-3. Open the project folder in VS Code.
-4. Run the application:
+1. Clone the repository.
+2. Navigate into the project directory.
+3. Run the application:
 
 ```bash
 python main.py
 ```
 
-## Project Objective
+4. Type `exit` to end the conversation.
 
-Build a practical AI-powered customer support automation system while developing skills in Python, AI integration, API development, workflow automation, and software engineering.
+## Running Tests
 
-This project is part of a practical, project-based learning journey towards AI automation engineering.
+Execute:
+
+```bash
+python -m unittest -v
+```
+
+## Current Development Stage
+
+**Milestone 2: Modular Architecture and Intent Detection**
+
+The project currently uses a rule-based intent detection engine. Future development will introduce improved conversation management, persistent storage, API integration, and AI-powered response generation.
+
+## Future Improvements
+
+- More advanced intent classification.
+- Conversation history and database integration.
+- FastAPI backend.
+- Large Language Model integration.
+- Human support escalation.
+- Deployment as a web-based customer support application.
