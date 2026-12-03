@@ -1,22 +1,20 @@
 # AI-Powered Customer Support Assistant
 
-An AI-powered customer support system built with Python. The application receives customer enquiries, identifies their intent, retrieves relevant information from a structured knowledge base, and generates appropriate responses.
+A Python-based customer support chatbot that responds to common customer enquiries using keyword-based intent detection and a structured knowledge base. The application also maintains conversation history during each chat session.
 
-## Project Objectives
+## Project Overview
 
-- Automate responses to common customer enquiries.
-- Identify customer intent using keyword-based classification.
-- Retrieve accurate information from a structured knowledge base.
-- Build a modular and maintainable Python application.
-- Establish automated testing for reliability.
+This project demonstrates how Python can be used to build a modular customer support automation system. It is being developed incrementally, with a focus on clean code, testing, and practical software development skills.
 
 ## Current Features
 
-- Interactive command-line chatbot.
-- Text normalization (lowercase conversion and punctuation removal).
-- Keyword-based intent detection.
-- Structured customer support knowledge base.
-- Automated unit testing using Python's `unittest` framework.
+- **Intent detection:** Identifies customer enquiries using predefined keywords.
+- **Text normalization:** Converts text to lowercase and removes punctuation to improve matching.
+- **Knowledge base:** Stores company information, frequently asked questions, and predefined responses separately from the chatbot logic.
+- **Automated responses:** Generates responses based on the detected customer intent.
+- **Conversation management:** Records customer messages and assistant responses during a chat session.
+- **Conversation history:** Displays the conversation when the session ends.
+- **Unit testing:** Uses Python's `unittest` framework to test chatbot and conversation functionality.
 
 ## Project Structure
 
@@ -26,48 +24,83 @@ Customer Support Agent/
 ├── main.py
 ├── chatbot.py
 ├── knowledge_base.py
+├── conversation.py
 ├── test_chatbot.py
+├── test_conversation.py
 ├── README.md
 └── .gitignore
 ```
 
-## Technology Stack
+## Technologies Used
 
-- Python 3
-- Git and GitHub
-- Python unittest
+- Python
+- Regular Expressions (`re`)
+- Python Standard Library
+- `unittest` for automated testing
+- Git and GitHub for version control
 
-## How to Run
+## Getting Started
 
-1. Clone the repository.
-2. Navigate into the project directory.
-3. Run the application:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/emmanuelserwadda2-arch/AI-powered-Customer-Support-Assistant.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd AI-powered-Customer-Support-Assistant
+```
+
+### 3. Run the chatbot
 
 ```bash
 python main.py
 ```
 
-4. Type `exit` to end the conversation.
-
-## Running Tests
-
-Execute:
+### 4. Run the automated tests
 
 ```bash
 python -m unittest -v
 ```
 
-## Current Development Stage
+## Example Interaction
 
-**Milestone 2: Modular Architecture and Intent Detection**
+```text
+Welcome to Emma Tech Solutions!
+AI Customer Support Assistant
 
-The project currently uses a rule-based intent detection engine. Future development will introduce improved conversation management, persistent storage, API integration, and AI-powered response generation.
+How can I help you? When will my package arrive?
 
-## Future Improvements
+Support Assistant: We deliver within 2-3 business days.
 
-- More advanced intent classification.
-- Conversation history and database integration.
-- FastAPI backend.
-- Large Language Model integration.
-- Human support escalation.
-- Deployment as a web-based customer support application.
+How can I help you? Do you accept mobile money?
+
+Support Assistant: We accept cash and mobile money.
+```
+
+## Development Roadmap
+
+- [x] Milestone 1: Initial chatbot implementation
+- [x] Milestone 2: Modular architecture and intent detection
+- [x] Milestone 3: Conversation management and chat history
+- [ ] Milestone 4: Improved intent recognition and error handling
+- [ ] Milestone 5: Persistent conversation storage
+- [ ] Milestone 6: AI-powered responses and advanced automation
+- [ ] Milestone 7: Deployment and practical application
+
+## Current Limitations
+
+- Intent detection relies on predefined keywords.
+- Typographical errors may prevent the chatbot from recognizing an enquiry.
+- The knowledge base contains predefined responses rather than dynamically generated answers.
+- Conversation history is currently maintained during the active session.
+
+## Author
+
+**Emmanuel Serwadda**
+
+Aspiring Python Developer | AI Automation Enthusiast | Battery Engineer
+
+GitHub: [emmanuelserwadda2-arch](https://github.com/emmanuelserwadda2-arch)
