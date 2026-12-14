@@ -1,47 +1,52 @@
 
-# PROJECT 01: AI CUSTOMER SUPPORT ASSISTANT
-# MILESTONE 2: Automated Testing
 
 import unittest
 
-from chatbot import normalize_text, detect_intent, get_response
+from chatbot import get_response, detect_intent
 
 
-class TestChatbot(unittest.TestCase):
+class TestGMDChatbot(unittest.TestCase):
 
-    def test_text_normalization(self):
-        self.assertEqual(normalize_text("HELLO!!!"), "hello")
+    def test_pricing_intent(self):
+        self.assertEqual(
+            detect_intent("How much is a kilogram of coffee?"),
+            "pricing"
+        )
+
+    def test_poultry_intent(self):
+        self.assertEqual(
+            detect_intent("Do you have live broilers?"),
+            "poultry"
+        )
+
+    def test_ordering_intent(self):
+        self.assertEqual(
+            detect_intent("I want to buy five piglets"),
+            "ordering"
+        )
 
     def test_delivery_intent(self):
         self.assertEqual(
-            detect_intent("When will my package arrive?"),
-            "delivery"
+            detect_intent("Do you deliver yoghurt?"),
+            "ordering"
         )
 
-    def test_payment_intent(self):
+    def test_farm_visit_intent(self):
         self.assertEqual(
-            detect_intent("Do you accept mobile money?"),
-            "payment"
+            detect_intent("Can I visit your farm?"),
+            "location"
         )
 
-    def test_returns_intent(self):
+    def test_location_intent(self):
         self.assertEqual(
-            detect_intent("Can I get a refund?"),
-            "returns"
+            detect_intent("Where are you located?"),
+            "location"
         )
 
-    def test_unknown_intent(self):
-        self.assertIsNone(
-            detect_intent("What is the weather today?")
-        )
-
-    def test_response_retrieval(self):
-        self.assertEqual(
-            get_response("Where is your office?"),
-            "Our office is located at plot 21 Mugavu Road, Bugolobi."
-        )
+    def test_unknown_question(self):
+        response = get_response("Do you sell fish?")
+        self.assertIn("don't have an answer", response)
 
 
 if __name__ == "__main__":
     unittest.main()
-

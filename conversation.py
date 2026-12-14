@@ -23,3 +23,20 @@ class Conversation:
     def clear_history(self):
 
         self.history = []
+
+    def get_last_assistant_response(self):
+
+        for message in reversed(self.history):
+
+            if message["role"] == "assistant":
+                return message["message"]
+
+        return None
+
+    def get_last_user_message(self):
+        for message in reversed(self.history):
+            if message["role"] == "user":
+                 return message["message"]
+
+        return None
+

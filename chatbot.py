@@ -19,14 +19,63 @@ def normalize_text(text):
 
 
 def detect_intent(question):
-    """Identifies the customer's intent using predefined keywords."""
-
     question = normalize_text(question)
 
-    for intent, details in KNOWLEDGE_BASE.items():
+    # Give specific customer intentions priority.
+    special_patterns = {
+        "payment": [
+             "payment",
+             "mobile money",
+             "mtn",
+             "airtel money",
+             "bank transfer",
+             "cash"
+        ],
+         
+        
+        
+        "pricing": [
+            "how much",
+            "price",
+            "prices",
+            "cost"
+        ],
+        "location": [
+            "where are you located",
+            "where is your farm",
+            "farm address",
+            "directions",
+            "visit your farm",
+            "visit the farm"
+        ],
+        "ordering": [
+            "place an order",
+            "i want to buy",
+            "i would like to buy",
+            "do you deliver",
+            "delivery",
+            "deliver"
+        ]
+    }
 
-        for keyword in details["keywords"]:
+    for intent, phrases in special_patterns.items():
+        for phrase in phrases:
+            if phrase in question:
+                return intent
 
+    # Fall back to general product and business keywords.
+    priority_order = [
+        "contact",
+        "poultry",
+        "piggery",
+        "yoghurt",
+        "coffee",
+        "about",
+        "greeting"
+    ]
+
+    for intent in priority_order:
+        for keyword in KNOWLEDGE_BASE[intent]["keywords"]:
             keyword = normalize_text(keyword)
             pattern = rf"\b{re.escape(keyword)}\b"
 
@@ -34,6 +83,7 @@ def detect_intent(question):
                 return intent
 
     return None
+
 
 
 def get_response(question):
