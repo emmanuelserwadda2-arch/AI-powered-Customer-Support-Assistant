@@ -1,5 +1,4 @@
 
-
 import unittest
 
 from chatbot import get_response, detect_intent
@@ -45,8 +44,11 @@ class TestGMDChatbot(unittest.TestCase):
 
     def test_unknown_question(self):
         response = get_response("Do you sell fish?")
-        self.assertIn("don't have an answer", response)
+
+        self.assertIn("don't have that information", response)
+        self.assertIn("0784071466", response)
 
 
 if __name__ == "__main__":
     unittest.main()
+

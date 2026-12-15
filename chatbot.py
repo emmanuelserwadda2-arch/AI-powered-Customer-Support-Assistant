@@ -18,28 +18,39 @@ def normalize_text(text):
     return text
 
 
-def detect_intent(question):
+
+def detect_intents(question):
     question = normalize_text(question)
 
-    # Give specific customer intentions priority.
+    detected_intents = []
+
     special_patterns = {
-        "payment": [
-             "payment",
-             "mobile money",
-             "mtn",
-             "airtel money",
-             "bank transfer",
-             "cash"
-        ],
-         
-        
-        
         "pricing": [
             "how much",
             "price",
             "prices",
             "cost"
         ],
+        "payment": [
+            "payment",
+            "pay",
+            "mobile money",
+            "mtn",
+            "airtel money",
+            "bank transfer",
+            "cash"
+        ],
+       "ordering": [
+           "place an order",
+           "i want to buy",
+           "i would like to buy",
+           "i want",
+           "i need",
+           "do you deliver",
+           "delivery",
+           "deliver",
+           "delivered"
+        ], 
         "location": [
             "where are you located",
             "where is your farm",
@@ -47,55 +58,78 @@ def detect_intent(question):
             "directions",
             "visit your farm",
             "visit the farm"
-        ],
-        "ordering": [
-            "place an order",
-            "i want to buy",
-            "i would like to buy",
-            "do you deliver",
-            "delivery",
-            "deliver"
         ]
     }
 
+    # Detect special customer intentions
     for intent, phrases in special_patterns.items():
         for phrase in phrases:
-            if phrase in question:
-                return intent
+            pattern = rf"\b{re.escape(phrase)}\b"
 
-    # Fall back to general product and business keywords.
-    priority_order = [
-        "contact",
+            if re.search(pattern, question):
+                detected_intents.append(intent)
+                break
+
+    # Detect product and general business intentions
+    product_intents = [
         "poultry",
         "piggery",
         "yoghurt",
         "coffee",
         "about",
-        "greeting"
+        "greeting",
+        "contact"
     ]
 
-    for intent in priority_order:
+    for intent in product_intents:
         for keyword in KNOWLEDGE_BASE[intent]["keywords"]:
             keyword = normalize_text(keyword)
             pattern = rf"\b{re.escape(keyword)}\b"
 
             if re.search(pattern, question):
-                return intent
+                detected_intents.append(intent)
+                break
+
+    # Avoid treating specific farm enquiries as general about enquiries
+    if any(intent != "about" for intent in detected_intents):
+        detected_intents = [
+             intent for intent in detected_intents
+             if intent != "about"
+    ]
+
+    # Remove duplicates while preserving order
+    return list(dict.fromkeys(detected_intents))
+
+
+def detect_intent(question):
+    intents = detect_intents(question)
+
+    if intents:
+        return intents[0]
 
     return None
 
 
 
+
 def get_response(question):
-    """Retrieves a response based on the detected intent."""
+    intents = detect_intents(question)
 
-    intent = detect_intent(question)
+    if not intents:
+        return (
+            "I'm sorry, I don't have that information yet. "
+            "Please contact GMD Mixed Farm on 0784071466 "
+            "and our team will assist you."
+        )
 
-    if intent is not None:
-        return KNOWLEDGE_BASE[intent]["response"]
+    responses = []
 
-    return (
-        "I'm sorry, I don't have an answer to that question. "
-        "Please contact our support team."
-    )
+    for intent in intents:
+        response = KNOWLEDGE_BASE[intent]["response"]
+
+        if response not in responses:
+            responses.append(response)
+
+    return "\n\n".join(responses)
+
 
