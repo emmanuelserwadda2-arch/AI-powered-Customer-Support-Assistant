@@ -104,19 +104,46 @@ class OrderConversation:
             session["stage"] = "fulfilment"
             return "Would you prefer farm pickup or delivery?"
 
+        
         elif stage == "fulfilment":
-            choice = message.lower()
+            choice = message.lower().strip()
+            choice = " ".join(choice.split())
 
-            if choice in ["pickup", "pick up", "farm pickup"]:
+            pickup_phrases = [
+                "pickup",
+                "pick up",
+                "farm pickup",
+                "collect",
+                "collect from farm",
+                "i want pickup",
+                "i want farm pickup",
+                "i prefer pickup",
+                "i will pick up"
+            ]
+
+            delivery_phrases = [
+                "delivery",
+                "deliver",
+                "i want delivery",
+                "i prefer delivery",
+                "deliver to me",
+                "home delivery"
+            ]
+
+            if any(phrase in choice for phrase in pickup_phrases):
                 session["fulfilment"] = "pickup"
                 return self.save_order(customer_id)
 
-            elif choice in ["delivery", "deliver"]:
+            elif any(phrase in choice for phrase in delivery_phrases):
                 session["fulfilment"] = "delivery"
                 session["stage"] = "location"
                 return "Please provide your delivery location."
 
-            return "Please reply with either pickup or delivery."
+            return (
+                "I didn't understand your preference. "
+                "Would you prefer farm pickup or delivery?"
+            )
+
 
         elif stage == "location":
             session["delivery_location"] = message

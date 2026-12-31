@@ -188,5 +188,92 @@ class TestOrderConversation(unittest.TestCase):
         )
 
 
+    
+    def test_natural_language_farm_pickup(self):
+        self.bot.handle_message(
+            "customer_1",
+            "I want 20 broiler chickens"
+        )
+
+        self.bot.handle_message("customer_1", "John")
+        self.bot.handle_message("customer_1", "0700000000")
+
+        response = self.bot.handle_message(
+            "customer_1",
+            "I want farm pickup"
+        )
+
+        self.assertIn("Your order request has been recorded", response)
+
+        order_id = response.split("Order reference: ")[1].splitlines()[0]
+        saved_order = self.order_manager.get_order(order_id)
+
+        self.assertEqual(saved_order["fulfilment"], "pickup")
+
+    def test_natural_language_pickup_preference(self):
+        self.bot.handle_message(
+            "customer_1",
+            "I want 10 piglets"
+        )
+
+        self.bot.handle_message("customer_1", "Mary")
+        self.bot.handle_message("customer_1", "0700000001")
+
+        response = self.bot.handle_message(
+            "customer_1",
+            "I prefer pickup"
+        )
+
+        self.assertIn("Your order request has been recorded", response)
+
+    def test_natural_language_delivery_preference(self):
+        self.bot.handle_message(
+            "customer_1",
+            "I want 5 piglets"
+        )
+
+        self.bot.handle_message("customer_1", "Mary")
+        self.bot.handle_message("customer_1", "0700000001")
+
+        response = self.bot.handle_message(
+            "customer_1",
+            "I prefer delivery"
+        )
+
+        self.assertEqual(
+            response,
+            "Please provide your delivery location."
+        )
+
+        self.assertEqual(
+            self.bot.sessions["customer_1"]["fulfilment"],
+            "delivery"
+        )
+
+    def test_natural_language_deliver_to_me(self):
+        self.bot.handle_message(
+            "customer_1",
+            "I want 10 broiler chickens"
+        )
+
+        self.bot.handle_message("customer_1", "John")
+        self.bot.handle_message("customer_1", "0700000000")
+
+        response = self.bot.handle_message(
+            "customer_1",
+            "Deliver to me"
+        )
+
+        self.assertEqual(
+            response,
+            "Please provide your delivery location."
+        )
+
+        self.assertEqual(
+            self.bot.sessions["customer_1"]["stage"],
+            "location"
+        )
+   
+
 if __name__ == "__main__":
     unittest.main()
