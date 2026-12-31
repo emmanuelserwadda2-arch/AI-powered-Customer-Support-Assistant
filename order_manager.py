@@ -32,7 +32,7 @@ class OrderManager:
         if fulfilment == "delivery" and not delivery_location:
             raise ValueError("Delivery location is required.")
 
-        order_id = f"GMD-{uuid4().hex[:8].upper()}"
+        order_id = f"GMD-{uuid4().hex[:12].upper()}"
 
         order = {
             "order_id": order_id,
